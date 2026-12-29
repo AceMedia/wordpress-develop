@@ -412,4 +412,44 @@ class Tests_Image_Intermediate_Size extends WP_UnitTestCase {
 		$this->assertFalse( image_get_intermediate_size( $id, 'broken' ), 'An unusable size should not be returned.' );
 		$this->assertSame( 'image-300x200.jpg', image_get_intermediate_size( $id, 'medium' )['file'] );
 	}
+
+	/**
+	 * Tests that the thumbnail fallback compares the requested height with the thumbnail height.
+	 *
+	 * @ticket 67196
+	 *
+	 * @covers ::image_get_intermediate_size
+	 */
+	public function test_get_intermediate_size_thumbnail_fallback_respects_thumbnail_height() {
+		$id = self::factory()->attachment->create_object(
+			array(
+				'file'           => 'image.jpg',
+				'post_mime_type' => 'image/jpeg',
+			)
+		);
+
+		wp_update_attachment_metadata(
+			$id,
+			array(
+				'width'  => 1000,
+				'height' => 1000,
+				'file'   => 'image.jpg',
+				'sizes'  => array(
+					'thumbnail' => array(
+						'file'      => 'image-150x100.jpg',
+						'width'     => 150,
+						'height'    => 100,
+						'mime-type' => 'image/jpeg',
+					),
+				),
+			)
+		);
+
+		// Narrower than the thumbnail, but taller than it.
+		$this->assertFalse( image_get_intermediate_size( $id, array( 120, 120 ) ) );
+
+		// Within both thumbnail dimensions, so the fallback still applies.
+		$image = image_get_intermediate_size( $id, array( 120, 80 ) );
+		$this->assertSame( 'image-150x100.jpg', $image['file'] );
+	}
 }
