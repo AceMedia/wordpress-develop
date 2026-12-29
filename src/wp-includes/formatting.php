@@ -5032,6 +5032,8 @@ function sanitize_option( $option, $value ) {
 	switch ( $option ) {
 		case 'admin_email':
 		case 'new_admin_email':
+			// Options missing from a form submission arrive as null.
+			$value = (string) $value;
 			$value = $wpdb->strip_invalid_text_for_column( $wpdb->options, 'option_value', $value );
 			if ( is_wp_error( $value ) ) {
 				$error = $value->get_error_message();
@@ -5125,6 +5127,8 @@ function sanitize_option( $option, $value ) {
 		case 'mailserver_login':
 		case 'mailserver_pass':
 		case 'upload_path':
+			// Options missing from a form submission arrive as null.
+			$value = (string) $value;
 			$value = $wpdb->strip_invalid_text_for_column( $wpdb->options, 'option_value', $value );
 			if ( is_wp_error( $value ) ) {
 				$error = $value->get_error_message();
@@ -5150,6 +5154,8 @@ function sanitize_option( $option, $value ) {
 			break;
 
 		case 'siteurl':
+			// Options missing from a form submission arrive as null.
+			$value = (string) $value;
 			$value = $wpdb->strip_invalid_text_for_column( $wpdb->options, 'option_value', $value );
 			if ( is_wp_error( $value ) ) {
 				$error = $value->get_error_message();
@@ -5163,6 +5169,8 @@ function sanitize_option( $option, $value ) {
 			break;
 
 		case 'home':
+			// Options missing from a form submission arrive as null.
+			$value = (string) $value;
 			$value = $wpdb->strip_invalid_text_for_column( $wpdb->options, 'option_value', $value );
 			if ( is_wp_error( $value ) ) {
 				$error = $value->get_error_message();
@@ -5264,6 +5272,8 @@ function sanitize_option( $option, $value ) {
 			break;
 
 		case 'default_role':
+			// Options missing from a form submission arrive as null.
+			$value = (string) $value;
 			if ( ! get_role( $value ) && get_role( 'subscriber' ) ) {
 				$value = 'subscriber';
 			}
@@ -5271,6 +5281,8 @@ function sanitize_option( $option, $value ) {
 
 		case 'moderation_keys':
 		case 'disallowed_keys':
+			// Options missing from a form submission arrive as null.
+			$value = (string) $value;
 			$value = $wpdb->strip_invalid_text_for_column( $wpdb->options, 'option_value', $value );
 			if ( is_wp_error( $value ) ) {
 				$error = $value->get_error_message();
